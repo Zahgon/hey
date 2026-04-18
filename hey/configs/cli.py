@@ -27,7 +27,4 @@ def create():
 @app.command()
 def edit():
     """View and modify the config file."""
-    if not app_dir_exists() or not config_exists():
-        console.print("You don't have any config file. Try `hey config create` first.")
-    else:
-        subprocess.run([DEFAULT_EDITOR, CONFIG_FILE_PATH])
+    pass

@@ -18,9 +18,7 @@ app.add_typer(cli.app, name="config")
 
 
 def version_callback(value: bool):
-    if value:
-        print(f"Hey - {__version__}!")
-        raise typer.Exit()
+    pass
 
 
 @app.callback(invoke_without_command=True)
@@ -42,25 +40,7 @@ def main(
     """
     Hey is a pair-programming friend that interacts with ChatGPT and responds back in a pretty style. ✨
     """
-
-    if ctx.invoked_subcommand is None:
-        user_input = open_tmp_editor()
-        markdown_input = Markdown(
-            user_input, code_theme=configs.get("code_block_theme")
-        )
-
-        user_panel = Panel(
-            markdown_input,
-            title=":bust_in_silhouette:",
-            title_align="left",
-            subtitle=datetime.now().strftime("%H:%M"),
-            subtitle_align="right",
-            style="blue",
-        )
-
-        console.print(user_panel)
-        result = answer(user_input, no_style)
-        console.print(result)
+    pass
 
 
 @app.command()
@@ -83,6 +63,4 @@ def auth():
     """
     Set the token.
     """
-
-    token = getpass.getpass("Token:")
-    keyring.set_password("system", HEY_TOKEN, token)
+    pass

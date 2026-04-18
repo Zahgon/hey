@@ -16,13 +16,7 @@ class Auth:
         self.is_valid = False
 
     def validate(self) -> str:
-        token = keyring.get_password("system", HEY_TOKEN)
-        if token:
-            self.is_valid = True
-            return token
-        raise TokenIsNotDefined(
-            "token is not defined, Use `hey auth` to set the token."
-        )
+        pass
 
 
 class ChatGPT:
